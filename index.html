@@ -1,0 +1,267 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura AI - Your Daily Emotional Check-in Chatbot</title>
+    <meta name="description" content="Meet Aura, the AI-powered mental wellness chatbot for daily emotional check-ins, personalized support, and guided well-being.">
+    <!-- Basic styling for readability - in a real project, this would be a separate CSS file -->
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background-color: #f8f8f8; padding: 20px 0; border-bottom: 1px solid #eee; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8em; font-weight: bold; color: #5a67d8; text-decoration: none; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: #555; font-weight: 500; transition: color 0.3s ease; }
+        nav ul li a:hover { color: #5a67d8; }
+
+        .hero { background-color: #e0f2f7; text-align: center; padding: 80px 20px; }
+        .hero h1 { font-size: 3.2em; color: #2c3e50; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.3em; color: #555; max-width: 800px; margin: 0 auto 40px auto; }
+        .btn { display: inline-block; background-color: #5a67d8; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-size: 1.1em; font-weight: bold; transition: background-color 0.3s ease, transform 0.2s ease; margin: 10px; }
+        .btn:hover { background-color: #434190; transform: translateY(-2px); }
+        .btn-secondary { background-color: #a7d9ed; color: #2c3e50; }
+        .btn-secondary:hover { background-color: #8ac0d3; }
+
+        .section { padding: 60px 0; text-align: center; }
+        .section:nth-child(even) { background-color: #f9f9f9; }
+        .section h2 { font-size: 2.5em; color: #2c3e50; margin-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; text-align: left; }
+        .grid-item { background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s ease; }
+        .grid-item:hover { transform: translateY(-5px); }
+        .grid-item h3 { color: #5a67d8; font-size: 1.6em; margin-bottom: 15px; }
+        .grid-item p { color: #666; font-size: 1.05em; }
+
+        .how-it-works .grid-item { text-align: center; }
+        .how-it-works .grid-item span { display: block; font-size: 3em; color: #5a67d8; margin-bottom: 15px; }
+
+        .pricing-plans { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: 40px; }
+        .pricing-card { background-color: white; border: 1px solid #eee; border-radius: 10px; padding: 30px; text-align: center; width: 300px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s ease, border-color 0.3s ease; }
+        .pricing-card:hover { transform: translateY(-5px); border-color: #5a67d8; }
+        .pricing-card.highlight { border-color: #5a67d8; box-shadow: 0 8px 20px rgba(90, 103, 216, 0.2); }
+        .pricing-card h3 { font-size: 1.8em; color: #2c3e50; margin-bottom: 15px; }
+        .pricing-card .price { font-size: 2.8em; font-weight: bold; color: #5a67d8; margin-bottom: 10px; }
+        .pricing-card .price span { font-size: 0.5em; font-weight: normal; color: #666; }
+        .pricing-card ul { list-style: none; padding: 0; margin: 20px 0 30px 0; text-align: left; }
+        .pricing-card ul li { margin-bottom: 10px; color: #555; display: flex; align-items: center; }
+        .pricing-card ul li::before { content: '✓'; color: #28a745; margin-right: 10px; font-weight: bold; }
+        .pricing-card .btn { width: 100%; margin: 0; }
+        .pricing-card .coming-soon { color: #777; font-style: italic; margin-top: 15px; }
+
+        .cta-final { background-color: #5a67d8; color: white; text-align: center; padding: 80px 20px; }
+        .cta-final h2 { font-size: 2.8em; margin-bottom: 20px; }
+        .cta-final p { font-size: 1.2em; max-width: 700px; margin: 0 auto 40px auto; }
+        .cta-final .btn { background-color: white; color: #5a67d8; }
+        .cta-final .btn:hover { background-color: #eee; color: #434190; }
+
+        footer { background-color: #2c3e50; color: #ecf0f1; padding: 40px 0; font-size: 0.9em; }
+        footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+        footer .footer-col { flex: 1; min-width: 180px; margin-bottom: 20px; }
+        footer .footer-col h4 { color: white; font-size: 1.2em; margin-bottom: 20px; }
+        footer .footer-col ul { list-style: none; padding: 0; }
+        footer .footer-col ul li { margin-bottom: 10px; }
+        footer .footer-col ul li a { text-decoration: none; color: #bdc3c7; transition: color 0.3s ease; }
+        footer .footer-col ul li a:hover { color: #5a67d8; }
+        footer .social-links a { display: inline-block; margin-right: 15px; color: #bdc3c7; font-size: 1.5em; text-decoration: none; transition: color 0.3s ease; }
+        footer .social-links a:hover { color: #5a67d8; }
+        .footer-bottom { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #34495e; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .hero p { font-size: 1.1em; }
+            nav { flex-direction: column; }
+            nav ul { margin-top: 15px; }
+            nav ul li { margin: 0 10px; }
+            .grid, .pricing-plans { grid-template-columns: 1fr; }
+            .pricing-card { width: 100%; }
+            footer .container { flex-direction: column; text-align: center; }
+            footer .footer-col { min-width: unset; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Aura AI</a>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Your Daily Dose of Emotional Well-being.</h1>
+                <p>Meet Aura, the AI chatbot designed to support your mental health with personalized check-ins and compassionate guidance, right in your pocket.</p>
+                <a href="#pricing" class="btn">Start Your Free Trial</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <div class="container">
+                <h2>Unlock a Calmer, More Mindful You</h2>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h3>Personalized Emotional Check-ins</h3>
+                        <p>Aura learns your unique emotional patterns, offering tailored questions and insights to help you understand and process your feelings daily.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h3>Guided Mood Tracking & Insights</h3>
+                        <p>Effortlessly log your moods and activities. Aura provides visual trends and actionable insights, empowering you to identify triggers and celebrate progress.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h3>AI-Powered Coping Strategies</h3>
+                        <p>Receive instant access to evidence-based coping mechanisms, mindfulness exercises, and stress-reduction techniques, customized to your current emotional state.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h3>Private & Secure Conversations</h3>
+                        <p>Your well-being is personal. Aura ensures all your interactions are encrypted and confidential, creating a safe space for open expression and trust.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section">
+            <div class="container">
+                <h2>Simple Steps to Daily Emotional Support</h2>
+                <div class="grid how-it-works">
+                    <div class="grid-item">
+                        <span>1</span>
+                        <h3>Connect with Aura</h3>
+                        <p>Download the app from your favorite store and begin your first confidential check-in in minutes.</p>
+                    </div>
+                    <div class="grid-item">
+                        <span>2</span>
+                        <h3>Share Your Feelings</h3>
+                        <p>Aura listens without judgment, asking thoughtful questions to help you articulate and explore your emotions.</p>
+                    </div>
+                    <div class="grid-item">
+                        <span>3</span>
+                        <h3>Gain Insights & Support</h3>
+                        <p>Receive personalized feedback, coping strategies, and track your emotional journey to foster lasting well-being.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="section">
+            <div class="container">
+                <h2>Flexible Plans for Your Well-being Journey</h2>
+                <div class="pricing-plans">
+                    <div class="pricing-card">
+                        <h3>Free</h3>
+                        <div class="price">$0<span>/month</span></div>
+                        <p>Basic Support</p>
+                        <ul>
+                            <li>Daily emotional check-ins</li>
+                            <li>Basic mood tracking</li>
+                            <li>Limited coping tools</li>
+                            <li>Access to community forum</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Get Started Free</a>
+                    </div>
+                    <div class="pricing-card highlight">
+                        <h3>Aura Premium</h3>
+                        <div class="price">$9.99<span>/month</span></div>
+                        <p>Enhanced Well-being</p>
+                        <ul>
+                            <li>All Free features</li>
+                            <li>Unlimited personalized check-ins</li>
+                            <li>Advanced mood analytics & trends</li>
+                            <li>Full access to coping library</li>
+                            <li>Guided meditations & exercises</li>
+                            <li>Priority customer support</li>
+                        </ul>
+                        <a href="#" class="btn">Start 7-Day Free Trial</a>
+                        <p class="coming-soon">Save 25% with annual billing ($89.99/year)</p>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Aura Family</h3>
+                        <div class="price">TBD</div>
+                        <p>Coming Soon</p>
+                        <ul>
+                            <li>All Premium features</li>
+                            <li>Multi-user accounts</li>
+                            <li>Optional shared insights</li>
+                            <li>Family wellness challenges</li>
+                            <li>Dedicated family support</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Join Waitlist</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Call To Action Section -->
+        <section class="cta-final">
+            <div class="container">
+                <h2>Ready to Prioritize Your Mental Wellness?</h2>
+                <p>Take the first step towards a calmer, more mindful you. Aura is here to support you, every single day, with compassion and understanding.</p>
+                <a href="#pricing" class="btn">Start Your Free Trial Today</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-col">
+                <h4>Aura AI</h4>
+                <p>Your daily companion for emotional well-being.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter">🐦</a> <!-- Placeholder for icons -->
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Aura AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+```
